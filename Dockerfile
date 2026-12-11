@@ -17,7 +17,7 @@ COPY --from=codex /usr/local/lib/node_modules/@openai /usr/local/lib/node_module
 
 RUN ln -s /usr/local/lib/node_modules/@openai/codex/bin/codex.js /usr/local/bin/codex \
     && apt-get update \
-    && apt-get install -y --no-install-recommends curl ca-certificates \
+    && apt-get install -y --no-install-recommends curl ca-certificates libatomic1 git \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/sellbird
